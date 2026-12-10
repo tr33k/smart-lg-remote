@@ -35,23 +35,33 @@ Requirements: JDK 17, Android SDK platform 34 + build-tools 34 (`ANDROID_HOME`),
 ```
 npm ci
 npm run android:debug
-# android/app/build/outputs/apk/debug/app-debug.apk
+# android/app/build/outputs/apk/debug/smart-lg-remote-v<version>-debug.apk
 ```
 
 Package `io.github.tr33k.smartlgremote`, minSdk 26, portrait, dark system bars, adaptive icon (vector), cleartext traffic allowed (older TVs only offer `ws://:3000`).
 `android/local.properties` (your SDK path) is created by you and is git-ignored.
 
-## Release build (Play Store)
+## Release build
 
-Debug builds are signed with a debug key. For a release you need your own signing key, which must stay private and backed up:
+`npm run android:release` builds a signed, installable `smart-lg-remote-v<version>-release.apk` and an `.aab`, and copies both to `dist/`
+with their SHA-256 checksums. The version comes from `package.json` (`1.2.3` becomes versionCode `10203`).
+
+Signing needs your own key, which must stay private and backed up. Create it once, outside the repository:
 
 ```
-keytool -genkeypair -v -keystore smartlgremote-release.jks -alias slr -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -keystore ~/.smart-lg-remote/release.jks -storetype PKCS12 -alias slr -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Add a `signingConfigs.release` block to `android/app/build.gradle` that reads the keystore path and passwords from environment variables
-or `~/.gradle/gradle.properties` (never commit them), then run `npm run android:release`. The Play Store takes the `.aab` from
-`android/app/build/outputs/bundle/release/`. Losing the key means you cannot ship updates, so use Play App Signing.
+then create `~/.smart-lg-remote/keystore.properties` (or point `SLR_KEYSTORE_PROPERTIES` at one):
+
+```
+storeFile=/home/you/.smart-lg-remote/release.jks
+storePassword=...
+keyAlias=slr
+keyPassword=...
+```
+
+Losing the key means existing installs cannot be updated by a new build. For the Play Store use Play App Signing and upload the `.aab`.
 Play also requires a privacy policy; the app collects nothing and sends nothing off the local network.
 
 ## Not verified

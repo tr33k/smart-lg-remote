@@ -3,6 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Signed release builds: `npm run android:release` writes `dist/smart-lg-remote-v<version>-release.apk` and `.aab` with checksums; version is read from `package.json`.
 
 ## [0.1.0]
 ### Added
