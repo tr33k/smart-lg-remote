@@ -1,13 +1,12 @@
-name: Android release
+name: Android debug build
+# Manual run: builds an unsigned-by-maintainer debug APK as a downloadable workflow artifact.
+# Official releases are signed locally with `npm run android:release` and attached to a GitHub release by hand.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
 
 jobs:
   apk:
     runs-on: ubuntu-latest
-    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +18,4 @@ jobs:
       - run: npm test
       - run: npm run android:debug
       - uses: actions/upload-artifact@v4
-        with: { name: smart-lg-remote-apk, path: android/app/build/outputs/apk/debug/smart-lg-remote-v0.1.0-debug.apk }
-      - if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with: { files: android/app/build/outputs/apk/debug/smart-lg-remote-v0.1.0-debug.apk }
+        with: { name: smart-lg-remote-debug-apk, path: android/app/build/outputs/apk/debug/*.apk }
