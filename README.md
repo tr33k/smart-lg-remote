@@ -22,6 +22,20 @@ $ slr parse "go down three times and then ok"
 [ { action: 'key', key: 'DOWN' } x3, { action: 'key', key: 'ENTER' } ]     # 0 ms, 0 bytes sent
 ```
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home-light.png" width="170" alt="Home: remote, apps and inputs"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/remote-light.png" width="170" alt="Remote control keys"><br><sub>Remote</sub></td>
+    <td align="center"><img src="docs/screenshots/touchpad-light.png" width="170" alt="Touchpad"><br><sub>Touchpad</sub></td>
+    <td align="center"><img src="docs/screenshots/home-dark.png" width="170" alt="Home in dark theme"><br><sub>Dark theme</sub></td>
+    <td align="center"><img src="docs/screenshots/remote-dark.png" width="170" alt="Remote in dark theme"><br><sub>Dark remote</sub></td>
+  </tr>
+</table>
+
+<sub>Captured from the release APK on an Android emulator connected to a real LG 32LM565B.</sub>
+
 ## Why
 
 Vendor remotes are slow, cloud-gated and full of ads. This one is a thin client over **SSAP** (webOS's WebSocket control API):
