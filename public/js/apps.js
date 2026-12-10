@@ -6,12 +6,31 @@ import { act, store } from './store.js';
 
 let loading = false;
 
+// Some system apps ship white-on-transparent icons that vanish on a light tile (or dark-on-transparent ones on a dark tile).
+// Measure the icon once and give it a backdrop that contrasts with it.
+function contrastBackdrop(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, 32, 32);
+    const d = g.getImageData(0, 0, 32, 32).data;
+    let clear = 0, lum = 0, solid = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 200) clear++;
+      if (d[i + 3] > 40) { lum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; solid++; }
+    }
+    if (clear / 1024 < 0.15 || !solid) return null; // opaque icons already carry their own background
+    return lum / solid > 0.6 ? '#3a3e46' : '#eceef4';
+  } catch { return null; }
+}
+
 function tile(a) {
   const initial = () => el('div', { className: 'ico', textContent: (a.title[0] || '?').toUpperCase() });
   let ico = initial();
   if (a.icon) {
     const img = el('img', { className: 'ico', loading: 'lazy', alt: '' });
     img.onerror = () => img.replaceWith(initial());
+    img.onload = () => { const bg = contrastBackdrop(img); if (bg) { img.style.background = bg; b.style.background = bg; } };
     backend.icon(a.icon).then((src) => { if (src) img.src = src; else img.onerror(); });
     ico = img;
   }

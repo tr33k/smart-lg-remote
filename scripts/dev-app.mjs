@@ -48,6 +48,9 @@ http.createServer(async (req, res) => {
   if (url.pathname === '/_calls') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ calls, volume, muted, app })); }
   const ic = url.pathname.match(/^\/resources\/([^/]+)\/icon\.svg$/);
   if (ic) { // stand-in app icons, like the TV's /resources/... images
+    // like the TV's own system apps: a glyph on a transparent background (white for some, black for others)
+    const glyph = { 'com.webos.app.browser': '#fff', 'spotify-beehive': '#111' }[ic[1]];
+    if (glyph) { res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="${glyph}" stroke-width="8"/><path d="M20 50h60M50 20v60" stroke="${glyph}" stroke-width="6"/></svg>`); }
     const hue = [...ic[1]].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(${hue} 60% 38%)"/><text x="50" y="66" font-size="52" font-family="sans-serif" font-weight="700" fill="#fff" text-anchor="middle">${ic[1][0].toUpperCase()}</text></svg>`;
     res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end(svg);
