@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [0.1.2] - 2026-12-10
 ### Fixed
 - Turning the TV on (Wake-on-LAN) did nothing on TVs that are connected over Wi-Fi: the app only used the wired adapter's MAC address. It now remembers both adapters and wakes both (ports 9 and 7). Existing installs relearn the addresses the next time they connect while the TV is on.
+- An app you opened stayed pinned at the top of the Apps row after you closed it on the TV. The row now shows only the app that is open right now and clears when it closes.
 
 ## [0.1.1] - 2026-12-10
 ### Fixed

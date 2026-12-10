@@ -30,6 +30,7 @@ tv.on('connection', (ws) => ws.on('message', (raw) => {
     case 'ssap://audio/setMute': muted = m.payload.mute; return reply({ returnValue: true });
     case 'ssap://com.webos.applicationManager/getForegroundAppInfo': fgSubs.add([ws, m.id]); return reply({ returnValue: true, appId: app });
     case 'ssap://system.launcher/launch': setApp(m.payload.id); return reply({ returnValue: true });
+    case 'ssap://system.launcher/close': if (app === m.payload.id) setApp('com.webos.app.hdmi1'); return reply({ returnValue: true });
     case 'ssap://com.webos.applicationManager/listLaunchPoints':
       return reply({ returnValue: true, launchPoints: [['netflix', 'Netflix'], ['youtube.leanback.v4', 'YouTube'], ['tv.stremioorigin.app', 'Stremio Origin'], ['com.webos.app.browser', 'Web Browser'], ['spotify-beehive', 'Spotify']].map(([id, title]) => ({ id, title, largeIcon: `http://localhost:${WEB_PORT}/resources/${id}/icon.svg` })) });
     case 'ssap://tv/getExternalInputList': return reply({ returnValue: true, devices: [{ id: 'AV_1', label: 'AV', appId: 'com.webos.app.externalinput.av1', connected: true }, { id: 'HDMI_1', label: 'HDMI 1', appId: 'com.webos.app.hdmi1', connected: true }, { id: 'HDMI_2', label: 'HDMI 2', appId: 'com.webos.app.hdmi2', connected: false }] });

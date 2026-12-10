@@ -5,7 +5,7 @@ import { store } from './store.js';
 import { initNav, onEnter, boot, current } from './nav.js';
 import { initRemote } from './remote.js';
 import { initTouchpad } from './touchpad.js';
-import { initApps, loadApps, appsNeedLoading } from './apps.js';
+import { initApps, loadApps, renderApps, appsNeedLoading } from './apps.js';
 import { initVoice, openVoice } from './voice.js';
 import { initSettings, loadInfo, loadInputRow, markInputs, refreshDevices } from './settings.js';
 
@@ -17,6 +17,7 @@ const SUB = {
 };
 let inputsLoaded = false;
 
+let shownApp = null; // the foreground app the Apps row was last drawn for
 function render() {
   const s = store.state;
   for (const e of $$('.js-sub')) { e.dataset.s = s.status; e.textContent = SUB[s.status] || SUB.disconnected; if (s.note && s.status !== 'connected') e.textContent += ` · ${s.note}`; }
@@ -29,6 +30,8 @@ function render() {
   if (s.status === 'connected' && !inputsLoaded) { inputsLoaded = true; loadInputRow(); }
   if (s.status !== 'connected') inputsLoaded = false;
   markInputs();
+  const openApp = s.status === 'connected' ? s.app : null;
+  if (openApp !== shownApp) { shownApp = openApp; renderApps(); }
   if (current() === 'devices') refreshDevices();
 }
 
