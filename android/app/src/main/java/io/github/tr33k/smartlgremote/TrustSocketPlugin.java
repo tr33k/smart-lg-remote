@@ -1,5 +1,6 @@
 package io.github.tr33k.smartlgremote;
 
+import android.speech.tts.TextToSpeech;
 import android.util.Base64;
 
 import com.getcapacitor.JSArray;
@@ -173,6 +174,42 @@ public class TrustSocketPlugin extends Plugin {
                 call.reject(e.getMessage());
             }
         });
+    }
+
+    // Spoken replies. The WebView has no speechSynthesis on some phones, so use the system text-to-speech engine directly.
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private String ttsPending;
+
+    @PluginMethod
+    public void speak(PluginCall call) {
+        final String text = call.getString("text", "");
+        final String lang = call.getString("lang", "");
+        if (text.isEmpty()) { call.resolve(); return; }
+        if (tts == null) {
+            ttsPending = text;
+            tts = new TextToSpeech(getContext().getApplicationContext(), status -> {
+                ttsReady = status == TextToSpeech.SUCCESS;
+                if (ttsReady && ttsPending != null) { speakNow(ttsPending, lang); ttsPending = null; }
+            });
+        } else if (ttsReady) {
+            speakNow(text, lang);
+        }
+        call.resolve();
+    }
+
+    private void speakNow(String text, String lang) {
+        try {
+            if (!lang.isEmpty()) tts.setLanguage(java.util.Locale.forLanguageTag(lang));
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "slr");
+        } catch (Exception ignored) { }
+    }
+
+    @PluginMethod
+    public void stopSpeak(PluginCall call) {
+        ttsPending = null;
+        if (tts != null && ttsReady) tts.stop();
+        call.resolve();
     }
 
     @PluginMethod

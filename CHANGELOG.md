@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-10
+### Changed
+- Voice screen redesigned: a large greeting, suggestion chips, plain-text replies, an animated gradient mic orb with a live waveform and a glow while listening.
+### Fixed
+- Tapping the microphone showed "speechSynthesis" not detected on phones whose WebView has no speech synthesis. Spoken replies now fall back to the phone's own text-to-speech.
+
 ## [0.1.4] - 2026-12-10
 ### Added
 - A small X on the open app's tile (top of the Apps card) closes that app on the TV.

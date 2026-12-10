@@ -34,8 +34,12 @@ export async function listen(onInterim = () => {}) {
 }
 
 export function stopListening() { if (native) native.stop().catch(() => {}); else rec?.stop(); }
+// Spoken replies: the platform's speechSynthesis where it exists, else (Android WebViews without it) the system TTS through the app.
+const tts = globalThis.speechSynthesis;
+const nativeTts = cap?.isNativePlatform?.() ? cap.registerPlugin('TrustSocket') : null;
+export const canSpeak = () => !!(tts || nativeTts);
 export const speak = (text) => {
-  if (!globalThis.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = navigator.language; speechSynthesis.speak(u);
+  if (tts) { tts.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = navigator.language; tts.speak(u); }
+  else nativeTts?.speak({ text, lang: navigator.language }).catch(() => {});
 };
+export const stopSpeaking = () => { if (tts) tts.cancel(); else nativeTts?.stopSpeak().catch(() => {}); };
