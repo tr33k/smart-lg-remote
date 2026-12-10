@@ -135,15 +135,16 @@ become fixes; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-Developed against an LG 32LM565B (webOS 4.1). webOS 1 to 9 share the protocol, so other models should work, but only that one is tested.
+Developed against an LG 32LM565B (webOS 4.1) and tested on a **Motorola Moto G62 5G** phone. webOS 1 to 9 share the protocol, so other models should work, but only that TV is tested.
 
-| Verified on an emulator against the real TV | Not yet verified on hardware |
+| Verified (emulator against the real TV, or the Moto G62 5G where noted) | Not yet verified on hardware |
 |---|---|
 | Pairing, reconnect, saved TV | Subnet scan on a real phone's Wi-Fi |
 | App list with real icons | Power on/off (Wake-on-LAN verified from a PC; in-app wake awaiting a phone test) |
 | Volume, mute, keys, touchpad | Switching inputs and launching apps |
-| Active-input highlight (against a mock TV) | Microphone speech recognition |
-| Back-gesture navigation, light and dark | Text landing in the TV keyboard |
+| Active-input highlight (against a mock TV) | Text landing in the TV keyboard |
+| Back-gesture navigation, light and dark | |
+| Voice commands with the microphone (Moto G62 5G) | |
 
 Not supported: NetCast TVs (2011 to 2013) and non-LG TVs. YouTube's in-app search draws its own keyboard and cannot be typed into remotely.
 Reports from other models are welcome: open an issue with your model and webOS version.

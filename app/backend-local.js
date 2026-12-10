@@ -49,9 +49,9 @@ function begin() {
   byName = new Map(actions.map((a) => [a.name, a]));
   note = '';
   tv.on('log', (m) => { if (/failed|error|timed out/i.test(m)) { note = String(m).replace(/^connect failed: /, '').slice(0, 80); emit(); } });
-  tv.on('status', (s) => { if (s === 'connected') note = ''; emit(); if (s === 'connected') learnMac(); });
+  tv.on('status', (s) => { if (s === 'connected') note = ''; emit(); if (s === 'connected') void learnMac(); });
   tv.on('state', emit);
-  tv.start();
+  void tv.start();
   emit();
 }
 

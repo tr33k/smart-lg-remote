@@ -5,10 +5,10 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, extname } from 'node:path';
+import { dirname, join, extname, resolve, sep } from 'node:path';
 import { WebSocketServer } from 'ws';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'app', 'www');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'app', 'www');
 const TV_PORT = Number(process.env.MOCK_TV_PORT || 13999), PTR_PORT = TV_PORT - 1, WEB_PORT = Number(process.env.MOCK_WEB_PORT || 8099);
 const calls = [];
 let volume = 18, muted = false, app = 'com.webos.app.hdmi1';
@@ -58,7 +58,9 @@ http.createServer(async (req, res) => {
   if (url.pathname === '/_reset') { calls.length = 0; res.writeHead(204); return res.end(); }
   try {
     const p = url.pathname === '/' ? '/index.html' : url.pathname;
-    const data = await readFile(join(root, p));
+    const file = resolve(root, '.' + p);
+    if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403); return res.end('forbidden'); }
+    const data = await readFile(file);
     // ?mock pre-configures the app for the mock TV (a real install asks the user for the TV's address)
     if (p === '/index.html' && url.searchParams.has('mock')) {
       const seed = `<script>localStorage.setItem('tv:settings', JSON.stringify({host:'127.0.0.1',name:'Mock TV',plainPort:${TV_PORT}}))</script>`;

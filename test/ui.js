@@ -16,8 +16,7 @@ for (const f of files) {
   for (const m of js.matchAll(/\$\(`#([\w-]+)`\)/g)) used.add(m[1]);
 }
 for (const m of html.matchAll(/open-(\w+)/g)) used.add(`open-${m[1]}`);
-const generated = new Set();
-const missing = [...used].filter((id) => !have.has(id) && !created.has(id) && !generated.has(id));
+const missing = [...used].filter((id) => !have.has(id) && !created.has(id) );
 assert.deepEqual(missing, [], `the UI scripts use ids that index.html does not have: ${missing.join(', ')}`);
 
 // every sheet and screen the UI opens exists

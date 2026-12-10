@@ -38,7 +38,7 @@ function tile(a, closable = false) {
       const bg = contrastBackdrop(img, wide);
       if (bg) { img.style.background = bg; b.style.background = bg; }
     };
-    backend.icon(a.icon).then((src) => { if (src) img.src = src; else img.onerror(); });
+    void backend.icon(a.icon).then((src) => { if (src) img.src = src; else img.onerror(); });
     ico = img;
   }
   const b = el('button', { title: a.title, ariaLabel: a.title }, ico, el('span', { className: 't', textContent: a.title }));

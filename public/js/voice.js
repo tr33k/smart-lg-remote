@@ -34,14 +34,14 @@ export function openVoice() {
 }
 
 export function initVoice() {
-  $('#say').onsubmit = (e) => { e.preventDefault(); const t = $('#saytext').value; $('#saytext').value = ''; stopSpeaking(); ask(t); };
+  $('#say').onsubmit = (e) => { e.preventDefault(); const t = $('#saytext').value; $('#saytext').value = ''; stopSpeaking(); void ask(t); };
   $('#mic').onclick = async () => {
     const s = speechSupport();
     if (!s.ok) return toast(s.why, true);
     if (listening) { stopListening(); return; }
     stopSpeaking();
     listening = true; $('#mic').classList.add('live'); setState('live'); $('#interim').textContent = 'Listening…';
-    try { const text = await listen((t) => { $('#interim').textContent = t; }); if (text) ask(text); }
+    try { const text = await listen((t) => { $('#interim').textContent = t; }); if (text) void ask(text); }
     catch (e) { toast(e.message, true); }
     finally { listening = false; $('#mic').classList.remove('live'); if (!$('#mic').classList.contains('busy')) { setState(''); $('#interim').textContent = ''; } }
   };

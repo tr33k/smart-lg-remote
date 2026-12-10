@@ -196,7 +196,7 @@
       <p id="voicehint"></p>
       <div id="chat"></div>
     </div>
-    <form id="say" class="field"><input id="saytext" placeholder="Type a command" enterkeyhint="send" autocomplete="off"><button class="icon-btn sm go" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
+    <form id="say" class="field"><input id="saytext" aria-label="Type a command" placeholder="Type a command" enterkeyhint="send" autocomplete="off"><button class="icon-btn sm go" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
   </main>
 </section>
 
@@ -232,7 +232,7 @@
     </div>
 
     <h2>Message on TV</h2>
-    <div class="card"><form id="toast" class="field"><input id="toasttext" placeholder="Type a message to show on the TV" autocomplete="off"><button class="icon-btn sm go" aria-label="Show"><svg class="i"><use href="#i-send"/></svg></button></form></div>
+    <div class="card"><form id="toast" class="field"><input id="toasttext" aria-label="Message to show on the TV" placeholder="Type a message to show on the TV" autocomplete="off"><button class="icon-btn sm go" aria-label="Show"><svg class="i"><use href="#i-send"/></svg></button></form></div>
 
     <div id="serveronly" hidden>
       <h2>Connection</h2>
@@ -276,7 +276,7 @@
 <aside id="sheet-kbd" class="sheet kbd" hidden>
   <form id="type" class="field" autocomplete="off">
     <svg class="i"><use href="#i-kbd"/></svg>
-    <input id="text" placeholder="Type on the TV" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input id="text" aria-label="Type on the TV" placeholder="Type on the TV" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <button type="button" id="del" class="icon-btn sm" aria-label="Delete"><svg class="i"><use href="#i-del"/></svg></button>
     <button class="icon-btn sm go" aria-label="OK / Enter"><svg class="i"><use href="#i-send"/></svg></button>
   </form>

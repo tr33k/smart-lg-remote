@@ -13,7 +13,7 @@ export function holdRepeat(elem, fire, onDown, onUp) {
     busy = false;
   };
   const stop = () => { clearTimeout(delay); clearInterval(rep); onUp?.(); };
-  elem.addEventListener('pointerdown', (e) => { e.preventDefault(); haptic(); onDown?.(); run(); delay = setTimeout(() => (rep = setInterval(run, 160)), 380); });
+  elem.addEventListener('pointerdown', (e) => { e.preventDefault(); haptic(); onDown?.(); void run(); delay = setTimeout(() => (rep = setInterval(run, 160)), 380); });
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) elem.addEventListener(t, stop);
   elem.addEventListener('contextmenu', (e) => e.preventDefault());
 }
@@ -46,18 +46,18 @@ function initTyping() {
   input.addEventListener('input', () => {
     const { del, add } = diffEdit(prev, input.value);
     prev = input.value;
-    if (del) send('delete_text', { count: del });
-    if (add) send('send_text', { text: add, submit: false });
+    if (del) void send('delete_text', { count: del });
+    if (add) void send('send_text', { text: add, submit: false });
   });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !input.value) send('delete_text', { count: 1 }); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !input.value) void send('delete_text', { count: 1 }); });
   $('#type').onsubmit = (e) => {
     e.preventDefault();
-    prev ? send('submit_text', {}) : send('press_button', { button: 'ENTER' });
+    void (prev ? send('submit_text', {}) : send('press_button', { button: 'ENTER' }));
     input.value = prev = '';
   };
   $('#del').onclick = () => {
     if (input.value) { input.value = input.value.slice(0, -1); input.dispatchEvent(new Event('input')); }
-    else send('delete_text', { count: 1 });
+    else void send('delete_text', { count: 1 });
     input.focus();
   };
 }

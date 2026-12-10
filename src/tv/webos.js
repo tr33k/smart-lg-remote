@@ -44,7 +44,7 @@ export class WebOSTV extends EventEmitter {
     try {
       this.clientKey = JSON.parse(await readFile(this.stateFile, 'utf8')).clientKey ?? null;
     } catch { /* first run */ }
-    this.#loop();
+    void this.#loop();
   }
 
   stop() {
@@ -200,7 +200,7 @@ export class WebOSTV extends EventEmitter {
     }));
     safe(() => this.subscribe('ssap://com.webos.applicationManager/getForegroundAppInfo',
       (p) => upd({ app: p.appId ?? null })));
-    this.#probe();
+    void this.#probe();
   }
 
   // Read-only identification of the TV, so the UI/AI can adapt. Every query is optional (models differ).

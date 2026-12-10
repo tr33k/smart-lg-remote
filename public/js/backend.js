@@ -21,8 +21,10 @@ async function api(path, body) {
 }
 
 function connectWs() {
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${proto}://${location.host}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+  const url = new URL('/ws', location.href); // same origin as the page
+  url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  if (token) url.searchParams.set('token', token);
+  ws = new WebSocket(url);
   ws.onopen = () => (wsDelay = 500);
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);

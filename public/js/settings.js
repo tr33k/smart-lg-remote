@@ -94,7 +94,7 @@ function connectTo(host, name) {
   try { backend.connect({ host, name }); } catch (err) { return toast(err.message, true); }
   found = []; $('#setupform').hidden = true;
   $('#tvhost').textContent = backend.getTv()?.host || '';
-  reset('home'); loadInfo();
+  reset('home'); void loadInfo();
 }
 
 async function runScan() {
@@ -113,7 +113,7 @@ function enterDevices() {
   const cur = backend.getTv?.();
   if (cur) { $('#sethost').value = cur.host || ''; $('#setname').value = cur.name || ''; }
   refreshDevices();
-  runScan();
+  void runScan();
 }
 
 // ---- wiring ----
@@ -124,7 +124,7 @@ export function initSettings() {
   $('#open-source').onclick = () => openSheet('sheet-source', loadInputs);
   $('#open-kbd').onclick = () => openSheet('sheet-kbd', () => setTimeout(() => $('#text').focus(), 240));
   $('#tvbtn').onclick = () => go('settings');
-  onEnter('settings', () => { loadPicture(); loadInfo(); });
+  onEnter('settings', () => { void loadPicture(); void loadInfo(); });
   onEnter('devices', enterDevices);
 
   $('#toast').onsubmit = (e) => { e.preventDefault(); const m = $('#toasttext').value; if (m) act('show_toast', { message: m }).then(() => ($('#toasttext').value = '')).catch(() => {}); };
@@ -138,7 +138,7 @@ export function initSettings() {
   }
   $('#tvhost').textContent = backend.getTv?.()?.host || '';
   $('#changetv').onclick = () => go('devices');
-  $('#dispname').onchange = () => { backend.rename($('#dispname').value); loadInfo(); };
+  $('#dispname').onchange = () => { backend.rename($('#dispname').value); void loadInfo(); };
   $('#scan').onclick = runScan;
   $('#addmanual').onclick = () => { $('#setupform').hidden = false; $('#addmanual').hidden = true; $('#sethost').focus(); };
   $('#setupform').onsubmit = (e) => { e.preventDefault(); connectTo($('#sethost').value, $('#setname').value); };

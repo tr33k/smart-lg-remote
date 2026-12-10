@@ -6,4 +6,4 @@ export async function readFile(p) {
   return v;
 }
 export async function writeFile(p, data) { localStorage.setItem(key(p), String(data)); }
-export async function mkdir() {}
+export async function mkdir() { /* localStorage has no directories */ }
