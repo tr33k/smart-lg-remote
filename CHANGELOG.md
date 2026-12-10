@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-10
+### Fixed
+- After turning the TV off from the app, the app kept showing "connected" and asked "Turn the TV off?" again instead of waking it. Power-off now disconnects at once, and a heartbeat detects a TV that went away silently (remote control, sleep timer, Wi-Fi drop), so the power button wakes it.
+
 ## [0.1.2] - 2026-12-10
 ### Fixed
 - Turning the TV on (Wake-on-LAN) did nothing on TVs that are connected over Wi-Fi: the app only used the wired adapter's MAC address. It now remembers both adapters and wakes both (ports 9 and 7). Existing installs relearn the addresses the next time they connect while the TV is on.

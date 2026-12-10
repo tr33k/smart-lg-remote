@@ -97,7 +97,15 @@ export class WebOSTV extends EventEmitter {
     await this.#register();
     this.setStatus('connected');
     this.#startSubscriptions();
+    // A TV that is switched off (or drops off Wi-Fi) often never closes the socket, so probe it: two missed replies in a row
+    // and the connection is dropped, which flips the app to "offline" and lets the power button wake the TV.
+    let missed = 0;
+    const beat = setInterval(async () => {
+      try { await this.request('ssap://audio/getVolume', {}, 3500); missed = 0; }
+      catch { if (++missed >= 2) { this.emit('log', 'TV stopped answering'); try { ws.terminate ? ws.terminate() : ws.close(); } catch {} } }
+    }, 4000);
     await closed;
+    clearInterval(beat);
     for (const [, p] of this.pending) { clearTimeout(p.timer); p.reject(new Error('TV disconnected')); }
     this.pending.clear();
     this.pointerWs?.close();
@@ -161,6 +169,9 @@ export class WebOSTV extends EventEmitter {
     this.pending.delete(msg.id);
     p.resolve(msg.payload ?? {});
   }
+
+  // The TV is going to sleep: drop the connection now instead of waiting for the heartbeat to notice.
+  dropConnection() { try { this.ws?.terminate ? this.ws.terminate() : this.ws?.close(); } catch {} }
 
   request(uri, payload = {}, timeout = 8000) {
     return new Promise((resolve, reject) => {

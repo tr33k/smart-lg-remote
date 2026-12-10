@@ -37,7 +37,7 @@ export function buildActions(tv) {
       name: 'power_off',
       description: 'Turn the TV off (standby).',
       input: {},
-      run: async () => { await r('ssap://system/turnOff'); return ok(); },
+      run: async () => { await r('ssap://system/turnOff'); setTimeout(() => tv.dropConnection?.(), 1500); return ok(); },
     },
     {
       name: 'set_volume',
