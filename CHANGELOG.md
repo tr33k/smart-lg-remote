@@ -3,6 +3,10 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Status and navigation bars now follow the light/dark theme when it is switched while the app is open.
+- `npm run android:debug` no longer crashes after a successful build.
+
 ### Added
 - Signed release builds: `npm run android:release` writes `dist/smart-lg-remote-v<version>-release.apk` and `.aab` with checksums; version is read from `package.json`.
 

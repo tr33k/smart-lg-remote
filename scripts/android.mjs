@@ -39,7 +39,7 @@ function collect() {
 const cmd = process.argv[2];
 switch (cmd) {
   case 'sync': sync(); break;
-  case 'debug': sync(); gradle('assembleDebug'); console.log(`\nAPK: ${apk}`); break;
+  case 'debug': sync(); gradle('assembleDebug'); console.log(`\nAPK: ${debugApk}`); break;
   case 'install':
     if (!existsSync(debugApk)) { sync(); gradle('assembleDebug'); }
     sh('adb', ['install', '-r', debugApk]);
