@@ -26,7 +26,7 @@ function contrastBackdrop(img, wide) {
   } catch { return null; }
 }
 
-function tile(a) {
+function tile(a, closable = false) {
   const initial = () => el('div', { className: 'ico', textContent: (a.title[0] || '?').toUpperCase() });
   let ico = initial();
   if (a.icon) {
@@ -45,6 +45,12 @@ function tile(a) {
   b.onclick = () => {
     act('launch_app', { id: a.id }).then(() => toast(a.title)).catch(() => {});
   };
+  if (closable) { // the app that is open on the TV: a small X in its corner closes it
+    const x = el('span', { className: 'x', role: 'button', title: `Close ${a.title}`, ariaLabel: `Close ${a.title}` });
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>';
+    x.onclick = (e) => { e.stopPropagation(); act('close_app', { id: a.id }).then(() => toast(`Closed ${a.title}`)).catch(() => {}); };
+    b.append(x);
+  }
   return b;
 }
 
@@ -55,7 +61,7 @@ export function renderApps() {
   const rec = $('#recent'); rec.textContent = '';
   const open = q || store.state.status !== 'connected' ? null : store.apps.find((x) => x.id === store.state.app);
   rec.hidden = !open;
-  if (open) rec.append(tile(open));
+  if (open) rec.append(tile(open, true));
 }
 
 export async function loadApps(quiet = false) {

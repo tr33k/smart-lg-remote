@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-10
+### Added
+- A small X on the open app's tile (top of the Apps card) closes that app on the TV.
+
 ## [0.1.3] - 2026-12-10
 ### Fixed
 - After turning the TV off from the app, the app kept showing "connected" and asked "Turn the TV off?" again instead of waking it. Power-off now disconnects at once, and a heartbeat detects a TV that went away silently (remote control, sleep timer, Wi-Fi drop), so the power button wakes it.
