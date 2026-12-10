@@ -26,12 +26,13 @@ async function iconSlot(fn) {
 let note = '';
 const emit = () => { last = { status: tv?.status || 'disconnected', ...(tv?.state || {}), note }; stateCb(last); };
 
+/** Remembers every network adapter the TV reports (wired and Wi-Fi have different MACs, and only the active one wakes it). */
 async function learnMac() {
-  if (cfg.mac) return;
+  if (cfg.macs?.length) return;
   try {
     const r = await tv.request('ssap://com.webos.service.connectionmanager/getinfo');
-    const mac = r?.wiredInfo?.macAddress || r?.wifiInfo?.macAddress;
-    if (mac) { cfg = { ...cfg, mac }; persist(cfg); }
+    const macs = [r?.wifiInfo?.macAddress, r?.wiredInfo?.macAddress].filter((m) => typeof m === 'string' && m.length >= 12);
+    if (macs.length) { cfg = { ...cfg, macs, mac: macs[0] }; persist(cfg); }
   } catch { /* not every model answers; Wake-on-LAN then needs the MAC typed in */ }
 }
 
@@ -39,9 +40,10 @@ function begin() {
   tv?.stop();
   tv = new WebOSTV({ host: cfg.host, mac: cfg.mac, plainPort: cfg.plainPort || 0, stateFile: `pairing-${cfg.host}` });
   tv.wake = async () => {
-    if (!cfg.mac) throw new Error('The TV’s MAC address is not known yet. Connect once while the TV is on.');
+    const macs = cfg.macs?.length ? cfg.macs : cfg.mac ? [cfg.mac] : [];
+    if (!macs.length) throw new Error('The TV’s MAC address is not known yet. Connect once while the TV is on.');
     if (!bridge?.wake) throw new Error('Wake-on-LAN is not available on this device.');
-    await bridge.wake({ mac: cfg.mac, host: cfg.host });
+    await Promise.all(macs.map((mac) => bridge.wake({ mac, host: cfg.host })));
   };
   actions = buildActions(tv);
   byName = new Map(actions.map((a) => [a.name, a]));
@@ -68,7 +70,7 @@ export const backend = {
   connect({ host, name, mac, plainPort }) {
     host = String(host || '').trim();
     if (!/^[\w.-]+$/.test(host)) throw new Error('Enter the TV’s IP address, like 192.168.1.50');
-    cfg = { host, name: name?.trim() || 'LG TV', mac: mac || (cfg?.host === host ? cfg.mac : undefined), plainPort };
+    cfg = { host, name: name?.trim() || 'LG TV', mac: mac || (cfg?.host === host ? cfg.mac : undefined), macs: cfg?.host === host ? cfg.macs : undefined, plainPort };
     persist(cfg); begin();
   },
   rename(name) { if (!cfg) return; cfg = { ...cfg, name: String(name || '').trim() || 'LG TV' }; persist(cfg); },

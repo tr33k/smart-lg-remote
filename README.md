@@ -140,7 +140,7 @@ Developed against an LG 32LM565B (webOS 4.1). webOS 1 to 9 share the protocol, s
 | Verified on an emulator against the real TV | Not yet verified on hardware |
 |---|---|
 | Pairing, reconnect, saved TV | Subnet scan on a real phone's Wi-Fi |
-| App list with real icons | Wake-on-LAN and power on/off |
+| App list with real icons | Power on/off (Wake-on-LAN verified from a PC; in-app wake awaiting a phone test) |
 | Volume, mute, keys, touchpad | Switching inputs and launching apps |
 | Active-input highlight (against a mock TV) | Microphone speech recognition |
 | Back-gesture navigation, light and dark | Text landing in the TV keyboard |

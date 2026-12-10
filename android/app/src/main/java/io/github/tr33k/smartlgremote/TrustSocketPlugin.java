@@ -163,7 +163,9 @@ public class TrustSocketPlugin extends Plugin {
                 try (DatagramSocket s = new DatagramSocket()) {
                     s.setBroadcast(true);
                     for (String t : targets) {
-                        try { s.send(new DatagramPacket(pkt, pkt.length, InetAddress.getByName(t), 9)); } catch (Exception ignored) { }
+                        for (int port : new int[]{9, 7}) {
+                            try { s.send(new DatagramPacket(pkt, pkt.length, InetAddress.getByName(t), port)); } catch (Exception ignored) { }
+                        }
                     }
                 }
                 call.resolve();

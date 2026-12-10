@@ -29,7 +29,7 @@ tv.on('connection', (ws) => ws.on('message', (raw) => {
     case 'ssap://com.webos.applicationManager/listLaunchPoints':
       return reply({ returnValue: true, launchPoints: [['netflix', 'Netflix'], ['tv.stremioorigin.app', 'Stremio Origin'], ['youtube.leanback.v4', 'YouTube']].map(([id, title]) => ({ id, title })) });
     case 'ssap://com.webos.service.networkinput/getPointerInputSocket': return reply({ returnValue: true, socketPath: `ws://127.0.0.1:${pointer.address().port}` });
-    case 'ssap://com.webos.service.connectionmanager/getinfo': return reply({ returnValue: true, wifiInfo: { macAddress: 'aa:bb:cc:dd:ee:ff' } });
+    case 'ssap://com.webos.service.connectionmanager/getinfo': return reply({ returnValue: true, wifiInfo: { macAddress: 'aa:bb:cc:dd:ee:ff' }, wiredInfo: { macAddress: '11:22:33:44:55:66' } });
     default: return reply({ returnValue: true });
   }
 }));
@@ -59,6 +59,7 @@ await until(() => state.status === 'connected', 'connect + pair');
 await until(() => state.volume === 18, 'volume subscription');
 assert.match(store.get('fs:pairing-127.0.0.1'), /KEY/, 'pairing key is stored for next launch');
 await until(() => backend.getTv().mac === 'aa:bb:cc:dd:ee:ff', 'MAC learned for Wake-on-LAN');
+assert.deepEqual(backend.getTv().macs, ['aa:bb:cc:dd:ee:ff', '11:22:33:44:55:66'], 'both adapters are kept: only the active one wakes the TV');
 
 // actions, validation, voice
 await backend.act('set_volume', { volume: 33 }); assert.equal(volume, 33);
