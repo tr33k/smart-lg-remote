@@ -3,6 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.1.1] - 2026-12-10
 ### Fixed
 - Status and navigation bars now follow the light/dark theme when it is switched while the app is open.
 - `npm run android:debug` no longer crashes after a successful build.

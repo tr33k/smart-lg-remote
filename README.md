@@ -80,7 +80,7 @@ npm run android:install  # adb install -r
 ```
 
 Needs Node 20+. Building the APK also needs JDK 17 and the Android SDK (platform 34, `ANDROID_HOME` set); `npm run doctor` tells you what is missing.
-The APK lands in `android/app/build/outputs/apk/debug/smart-lg-remote-v0.1.0-debug.apk`.
+The APK lands in `android/app/build/outputs/apk/debug/smart-lg-remote-v<version>-debug.apk`.
 
 First launch: pick your TV from the scan (or **Add a TV by IP**), then accept the prompt on the TV.
 On the TV enable **LG Connect Apps** (Settings → Network) and, for power-on, **Turn on via Wi-Fi**.
