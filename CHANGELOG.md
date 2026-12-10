@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-10
+### Fixed
+- Voice: a command (spoken or typed) failed with "cannot set properties of null" because clearing the previous reply also removed the hint element. The hint now lives outside the reply area.
+### Added
+- A type-a-command box is back at the bottom of the Voice screen.
+
 ## [0.1.5] - 2026-12-10
 ### Changed
 - Voice screen redesigned: one large, centred gradient mic orb with a live waveform and glow while listening, and the reply shown as plain text. The example chips and the text box are gone.

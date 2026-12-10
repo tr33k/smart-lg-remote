@@ -131,8 +131,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .vscreen.live::before{opacity:1;animation:glow 2.2s ease-in-out infinite alternate}
 .vscreen.busy::before{opacity:.8;animation:glow 1s ease-in-out infinite alternate}
 @keyframes glow{from{scale:.85}to{scale:1.1}}
-main.voice{display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;padding-bottom:calc(64px + var(--sab))}
-.stage{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:0}
+main.voice{display:flex;flex-direction:column;position:relative;z-index:1}
+.stage{flex:1;justify-content:center}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:0;overflow-y:auto;scrollbar-width:none}
 .micwrap{position:relative;display:grid;place-items:center;width:240px;height:240px}
 .halo{position:absolute;width:150px;height:150px;border-radius:50%;background:conic-gradient(from 0deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));filter:blur(22px);opacity:.5;animation:spin 9s linear infinite;transition:opacity .4s}
 .halo.h2{width:190px;height:190px;filter:blur(34px);opacity:.25;animation-duration:14s;animation-direction:reverse}
@@ -163,6 +164,9 @@ main.voice{display:flex;flex-direction:column;justify-content:center;position:re
 .msg.ai{font-size:24px;line-height:1.3;color:var(--fg);font-weight:400}
 .msg.ai.wait{color:var(--mut)}
 .msg.err{color:var(--bad)}
+#say{flex:none;background:var(--field);border-radius:26px;min-height:52px;padding-left:18px;margin-top:8px}
+#say:focus-within{outline:2px solid var(--g2)}
+#say .go{color:var(--g1)}
 @media (prefers-reduced-motion:reduce){.halo,#mic .bars i,.vscreen::before{animation:none!important}}
 
 /* ---------- fields ---------- */

@@ -34,6 +34,7 @@ export function openVoice() {
 }
 
 export function initVoice() {
+  $('#say').onsubmit = (e) => { e.preventDefault(); const t = $('#saytext').value; $('#saytext').value = ''; stopSpeaking(); ask(t); };
   $('#mic').onclick = async () => {
     const s = speechSupport();
     if (!s.ok) return toast(s.why, true);
