@@ -1,0 +1,14 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+### Added
+- Standalone Android app: direct SSAP control of LG webOS TVs, no PC or cloud.
+- Tile remote, touchpad, apps with real icons, input switcher with active-input highlight, live volume and mute.
+- Subnet scan, add by IP, saved TV, Wake-on-LAN.
+- Offline rule-based voice commands with fuzzy app-name matching.
+- Material 3 light and dark themes, Android back-gesture handling.
+- Developer tooling: mock TV, `npm run dev`, `doctor`, `verify`, `android:*` commands, `slr` CLI.

@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.tr33k.smartlgremote",
+  "appName": "Smart LG Remote",
+  "webDir": "app/www",
+  "backgroundColor": "#fbf8ff",
+  "android": { "allowMixedContent": true },
+  "server": { "androidScheme": "http", "cleartext": true }
+}

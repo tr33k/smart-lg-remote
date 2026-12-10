@@ -1,0 +1,18 @@
+services:
+  smart-lg-remote:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    environment:
+      TV_HOST: 192.168.1.50        # your TV's IP (give it a DHCP reservation)
+      TV_MAC: "AA:BB:CC:DD:EE:FF"  # for Wake-on-LAN (optional)
+      TV_NAME: Living Room TV
+      TOKEN: change-me             # required to use the UI/API; use a long random string
+      # WOL_BROADCAST: 192.168.1.255
+    volumes:
+      - tv-data:/data              # keeps the pairing key
+    # Linux: host networking makes Wake-on-LAN broadcasts reach your LAN.
+    network_mode: host
+    # Docker Desktop (Windows/macOS) has no host networking: delete the line above and use:
+    # ports: ["8080:8080", "8443:8443"]
+volumes:
+  tv-data:

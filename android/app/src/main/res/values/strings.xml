@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Smart LG Remote</string>
+    <string name="title_activity_main">Smart LG Remote</string>
+    <string name="package_name">io.github.tr33k.smartlgremote</string>
+    <string name="custom_url_scheme">io.github.tr33k.smartlgremote</string>
+</resources>
