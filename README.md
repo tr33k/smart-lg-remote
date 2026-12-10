@@ -9,6 +9,8 @@ It speaks the TV's own protocol over your Wi-Fi. No cloud, no ThinQ account, no 
 
 [![CI](https://github.com/tr33k/smart-lg-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/tr33k/smart-lg-remote/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/tr33k/smart-lg-remote/total?label=downloads&color=brightgreen)](https://github.com/tr33k/smart-lg-remote/releases)
+[![Release](https://img.shields.io/github/v/release/tr33k/smart-lg-remote?label=release)](https://github.com/tr33k/smart-lg-remote/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Android%208%2B-3ddc84)
 ![TV](https://img.shields.io/badge/LG-webOS%201--9-a50034)
 ![Voice](https://img.shields.io/badge/voice-offline%20%7C%200%20network%20calls-444)
