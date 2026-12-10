@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [0.1.5] - 2026-12-10
 ### Changed
-- Voice screen redesigned: a large greeting, suggestion chips, plain-text replies, an animated gradient mic orb with a live waveform and a glow while listening.
+- Voice screen redesigned: one large, centred gradient mic orb with a live waveform and glow while listening, and the reply shown as plain text. The example chips and the text box are gone.
 ### Fixed
 - Tapping the microphone showed "speechSynthesis" not detected on phones whose WebView has no speech synthesis. Spoken replies now fall back to the phone's own text-to-speech.
 
