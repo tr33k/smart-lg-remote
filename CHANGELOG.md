@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-10
+### Fixed
+- SonarCloud reliability bugs: unhandled promises are now explicit, and form inputs have labels.
+### Security
+- Android app-data backup is off. CI, release and Docker installs skip package lifecycle scripts, the third-party release action is pinned to a commit, and the dev server rejects paths outside its folder.
+### Docs
+- README lists the tested phone (Motorola Moto G62 5G).
+
 ## [0.1.6] - 2026-12-10
 ### Fixed
 - Voice: a command (spoken or typed) failed with "cannot set properties of null" because clearing the previous reply also removed the hint element. The hint now lives outside the reply area.

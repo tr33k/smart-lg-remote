@@ -1,6 +1,6 @@
 {
   "name": "smart-lg-remote",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Open-source Android remote for LG webOS TVs: direct Wi-Fi control, touchpad, offline voice commands. No cloud, no ads.",
   "type": "module",
   "main": "src/index.js",
