@@ -8,7 +8,7 @@ let loading = false;
 
 // Some system apps ship white-on-transparent icons that vanish on a light tile (or dark-on-transparent ones on a dark tile).
 // Measure the icon once and give it a backdrop that contrasts with it.
-function contrastBackdrop(img) {
+function contrastBackdrop(img, wide) {
   try {
     const c = document.createElement('canvas'); c.width = c.height = 32;
     const g = c.getContext('2d', { willReadFrequently: true });
@@ -19,6 +19,8 @@ function contrastBackdrop(img) {
       if (d[i + 3] < 200) clear++;
       if (d[i + 3] > 40) { lum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; solid++; }
     }
+    // wide logos are shown whole (object-fit: contain), so fill the bars with the logo's own background colour
+    if (wide && d[3] > 200) return `rgb(${d[0]} ${d[1]} ${d[2]})`;
     if (clear / 1024 < 0.15 || !solid) return null; // opaque icons already carry their own background
     return lum / solid > 0.6 ? '#3a3e46' : '#eceef4';
   } catch { return null; }
@@ -30,7 +32,12 @@ function tile(a) {
   if (a.icon) {
     const img = el('img', { className: 'ico', loading: 'lazy', alt: '' });
     img.onerror = () => img.replaceWith(initial());
-    img.onload = () => { const bg = contrastBackdrop(img); if (bg) { img.style.background = bg; b.style.background = bg; } };
+    img.onload = () => {
+      const wide = Math.abs(img.naturalWidth / img.naturalHeight - 1) > 0.1; // not square: do not crop the logo
+      if (wide) img.style.objectFit = 'contain';
+      const bg = contrastBackdrop(img, wide);
+      if (bg) { img.style.background = bg; b.style.background = bg; }
+    };
     backend.icon(a.icon).then((src) => { if (src) img.src = src; else img.onerror(); });
     ico = img;
   }
