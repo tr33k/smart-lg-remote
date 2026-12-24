@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+### Changed
+- Easier to use, in the same Material look and with the same remote layout: every key and app has a name, the remote sits within thumb reach, and the OK key stands out.
+- Home: the TV's name at the top switches TVs, the open app has its own card (play, pause, close), and the volume slider moves only when you slide it, so a stray tap never changes the volume.
+- Apps: the first eight up front, "Show all" for the rest.
+- Touchpad fills the screen. Turning the TV off asks in the app's own panel instead of a browser popup.
+- The TV list shows each TV's model name.
+### Added
+- When the TV can't be reached, a card says why and offers Wake TV and Find TV.
+- The phone's volume buttons change the TV volume while connected (can be turned off in Edit TV).
+- A scroll strip beside the touchpad, and pull-down to close the pop-up panels.
+### Fixed
+- After switching TVs, the previous TV's apps and inputs no longer stay on screen.
+
 ## [0.1.7] - 2026-12-10
 ### Fixed
 - SonarCloud reliability bugs: unhandled promises are now explicit, and form inputs have labels.

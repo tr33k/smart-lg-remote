@@ -2,6 +2,7 @@ package io.github.tr33k.smartlgremote;
 
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.view.KeyEvent;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.ContextCompat;
@@ -11,6 +12,24 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    /** Set by the web app (TrustSocket.setVolumeKeys) while it is connected to a TV. */
+    static volatile boolean volumeKeys = false;
+
+    // The phone's volume buttons control the TV while the app is connected to one.
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        boolean volume = code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN;
+        if (volume && volumeKeys && getBridge() != null && getBridge().getWebView() != null) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                String direction = code == KeyEvent.KEYCODE_VOLUME_UP ? "up" : "down";
+                getBridge().getWebView().evaluateJavascript("window.__tvVolume && window.__tvVolume('" + direction + "')", null);
+            }
+            return true; // consumed: the phone's own volume stays as it is
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(TrustSocketPlugin.class);

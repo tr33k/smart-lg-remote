@@ -2,6 +2,7 @@
 import { $, $$, haptic, toast } from './dom.js';
 import { backend } from './backend.js';
 import { act, store } from './store.js';
+import { openSheet, closeSheets } from './nav.js';
 import { diffEdit } from './typing.js';
 
 /** Repeats `fire` while the element is held: immediately, then after 380 ms every 160 ms. One request in flight at a time. */
@@ -31,10 +32,13 @@ function initButtons() {
   }
   for (const p of $$('.js-power')) p.onclick = async () => {
     try {
-      if (store.state.status === 'connected') { if (confirm('Turn the TV off?')) await act('power_off'); }
-      else { await act('power_on'); toast('Wake signal sent'); }
+      if (store.state.status === 'connected') { // ask in the app's own sheet: this turns the TV off
+        $('#confirmtitle').textContent = `Turn off ${$('.js-name').textContent}?`;
+        openSheet('sheet-confirm');
+      } else { await act('power_on'); toast('Wake signal sent'); }
     } catch { /* toast already shown */ }
   };
+  $('#confirmoff').onclick = () => { closeSheets(); act('power_off').catch(() => {}); };
 }
 
 // Every keystroke goes straight to the TV; Enter submits it (or acts as OK if nothing was typed).

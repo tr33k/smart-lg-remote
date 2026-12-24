@@ -43,9 +43,9 @@ it pairs once, then everything (keys, pointer, volume, apps, inputs, typing) goe
 
 |  |  |
 |---|---|
-| **Tile remote** | D-pad, volume/channel rockers, mute, inputs, number and colour keys, media keys, live typing into the TV keyboard |
-| **Touchpad** | Magic-Remote-style cursor: adjustable speed, tap to click, two-finger scroll, swipe mode |
-| **Home** | Installed apps with their real icons, search, recents, an input switcher that highlights the one in use |
+| **Tile remote** | D-pad, volume/channel rockers, mute, inputs, number and colour keys, media keys, live typing into the TV keyboard. The phone's volume buttons work too (Android) |
+| **Touchpad** | Magic-Remote-style cursor: adjustable speed, tap to click, two-finger scroll or a scroll strip, swipe mode |
+| **Home** | What's on the TV now (play, pause, close), a volume slider, apps with their real icons and names, search, an input switcher that highlights the one in use |
 | **Offline voice** | Rule-based parser ("open stremio", "a bit louder", "back and then home"). Instant, no model, nothing leaves the phone |
 | **Discovery** | Scans your subnet for webOS TVs, or add one by IP. The pairing key stays on the device |
 | **UI** | Material 3, light and dark, edge to edge |

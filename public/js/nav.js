@@ -63,8 +63,31 @@ window.addEventListener('popstate', () => {
   if (stack.length > 1) { stack.pop(); render(); }
 });
 
+// Drag a sheet's title bar down to close it.
+function initSheetDrag() {
+  for (const sheet of $$('.sheet')) {
+    const grip = sheet.querySelector('header');
+    if (!grip) continue;
+    let from = null;
+    grip.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      from = e.clientY; sheet.style.transition = 'none';
+      try { grip.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
+    });
+    grip.addEventListener('pointermove', (e) => { if (from != null) sheet.style.transform = `translateY(${Math.max(0, e.clientY - from)}px)`; });
+    const release = (e) => {
+      if (from == null) return;
+      const far = e.clientY - from > 80;
+      from = null; sheet.style.transition = sheet.style.transform = '';
+      if (far) closeSheets();
+    };
+    grip.addEventListener('pointerup', release); grip.addEventListener('pointercancel', release);
+  }
+}
+
 /** Wires every [data-go] and [data-back] element in the page. */
 export function initNav() {
+  initSheetDrag();
   document.addEventListener('click', (e) => {
     const g = e.target.closest('[data-go]');
     if (g) return go(g.dataset.go);

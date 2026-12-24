@@ -18,7 +18,8 @@ export function initTouchpad() {
     mode = m; localStorage.setItem('padmode', m);
     $('#mode-cursor').classList.toggle('on', m === 'cursor'); $('#mode-swipe').classList.toggle('on', m === 'swipe');
     $('#speedrow').hidden = m !== 'cursor';
-    $('#padhint').textContent = m === 'cursor' ? 'Slide to move the pointer · tap to click · two fingers to scroll' : 'Swipe to move the highlight · tap for OK';
+    $('#scrollstrip').hidden = m !== 'cursor';
+    $('#padhint').textContent = m === 'cursor' ? 'Slide to move the pointer\nTap to click\nTwo fingers to scroll' : 'Swipe to move the highlight\nTap for OK';
   };
   $('#mode-cursor').onclick = () => setMode('cursor');
   $('#mode-swipe').onclick = () => setMode('swipe');
@@ -79,6 +80,23 @@ export function initTouchpad() {
   };
   pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
   pad.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // scroll strip: one thumb scrolls, without needing the two-finger gesture
+  const strip = $('#scrollstrip');
+  let finger = null, rest = 0;
+  strip.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); haptic();
+    try { strip.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
+    finger = { id: e.pointerId, y: e.clientY }; rest = 0; strip.classList.add('touch');
+  });
+  strip.addEventListener('pointermove', (e) => {
+    if (!finger || e.pointerId !== finger.id) return;
+    rest += (e.clientY - finger.y) * 1.4; finger.y = e.clientY;
+    const dy = Math.trunc(rest);
+    if (dy) { rest -= dy; send({ t: 'scroll', dx: 0, dy }); }
+  });
+  const lift = () => { finger = null; strip.classList.remove('touch'); };
+  strip.addEventListener('pointerup', lift); strip.addEventListener('pointercancel', lift);
 
   $('#padspeed').value = store.padSpeed; $('#padspeedval').textContent = store.padSpeed.toFixed(1);
   $('#padspeed').oninput = (e) => { store.padSpeed = Number(e.target.value); localStorage.setItem('padspeed2', store.padSpeed); $('#padspeedval').textContent = store.padSpeed.toFixed(1); };

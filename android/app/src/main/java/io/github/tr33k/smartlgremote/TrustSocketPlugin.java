@@ -181,6 +181,13 @@ public class TrustSocketPlugin extends Plugin {
     private boolean ttsReady;
     private String ttsPending;
 
+    /** While enabled, MainActivity sends the phone's volume buttons to the TV instead of changing the phone's volume. */
+    @PluginMethod
+    public void setVolumeKeys(PluginCall call) {
+        MainActivity.volumeKeys = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        call.resolve();
+    }
+
     @PluginMethod
     public void speak(PluginCall call) {
         final String text = call.getString("text", "");

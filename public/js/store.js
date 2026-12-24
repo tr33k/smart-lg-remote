@@ -5,6 +5,7 @@ import { toast } from './dom.js';
 export const store = {
   state: { status: 'disconnected', volume: null, muted: null, app: null },
   apps: [],
+  inputs: [],
   padSpeed: Number(localStorage.getItem('padspeed2')) || 1.2,
 };
 

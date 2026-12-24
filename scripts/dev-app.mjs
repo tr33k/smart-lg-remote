@@ -18,21 +18,28 @@ const setApp = (a) => { app = a; for (const [ws, id] of fgSubs) { try { ws.send(
 const pointer = new WebSocketServer({ port: PTR_PORT });
 pointer.on('connection', (ws) => ws.on('message', (d) => calls.push(['pointer', d.toString().replace(/\n+/g, ' ').trim()])));
 
+const volSubs = new Map(); // and volume subscribers get a push when it changes
+const volumeNow = () => ({ returnValue: true, volumeStatus: { volume, muteStatus: muted } });
+const pushVolume = () => { for (const [ws, id] of volSubs) { try { ws.send(JSON.stringify({ type: 'response', id, payload: volumeNow() })); } catch { volSubs.delete(ws); } } };
+
 const tv = new WebSocketServer({ port: TV_PORT });
 tv.on('connection', (ws) => ws.on('message', (raw) => {
   const m = JSON.parse(raw);
   const reply = (payload, type = 'response') => ws.send(JSON.stringify({ type, id: m.id, payload }));
   if (m.type === 'register') return reply({ 'client-key': 'MOCKKEY' }, 'registered');
   if (m.type === 'request') calls.push([m.uri.replace('ssap://', ''), m.payload]);
+  const changed = () => { reply({ returnValue: true }); pushVolume(); };
   switch (m.uri) {
-    case 'ssap://audio/getVolume': return reply({ returnValue: true, volumeStatus: { volume, muteStatus: muted } });
-    case 'ssap://audio/setVolume': volume = m.payload.volume; return reply({ returnValue: true });
-    case 'ssap://audio/setMute': muted = m.payload.mute; return reply({ returnValue: true });
+    case 'ssap://audio/getVolume': if (m.type === 'subscribe') volSubs.set(ws, m.id); return reply(volumeNow());
+    case 'ssap://audio/setVolume': volume = m.payload.volume; return changed();
+    case 'ssap://audio/volumeUp': volume = Math.min(100, volume + 1); return changed();
+    case 'ssap://audio/volumeDown': volume = Math.max(0, volume - 1); return changed();
+    case 'ssap://audio/setMute': muted = m.payload.mute; return changed();
     case 'ssap://com.webos.applicationManager/getForegroundAppInfo': fgSubs.add([ws, m.id]); return reply({ returnValue: true, appId: app });
     case 'ssap://system.launcher/launch': setApp(m.payload.id); return reply({ returnValue: true });
     case 'ssap://system.launcher/close': if (app === m.payload.id) setApp('com.webos.app.hdmi1'); return reply({ returnValue: true });
     case 'ssap://com.webos.applicationManager/listLaunchPoints':
-      return reply({ returnValue: true, launchPoints: [['netflix', 'Netflix'], ['youtube.leanback.v4', 'YouTube'], ['tv.stremioorigin.app', 'Stremio Origin'], ['com.webos.app.browser', 'Web Browser'], ['spotify-beehive', 'Spotify']].map(([id, title]) => ({ id, title, largeIcon: `http://localhost:${WEB_PORT}/resources/${id}/icon.svg` })) });
+      return reply({ returnValue: true, launchPoints: [['netflix', 'Netflix'], ['youtube.leanback.v4', 'YouTube'], ['tv.stremioorigin.app', 'Stremio Origin'], ['com.webos.app.browser', 'Web Browser'], ['spotify-beehive', 'Spotify'], ['amazon', 'Prime Video'], ['com.disney.disneyplus-prod', 'Disney+'], ['com.webos.app.livetv', 'Live TV'], ['com.webos.app.photovideo', 'Photo & Video'], ['com.webos.app.music', 'Music'], ['com.webos.app.discovery', 'LG Content Store']].map(([id, title]) => ({ id, title, largeIcon: `http://localhost:${WEB_PORT}/resources/${id}/icon.svg` })) });
     case 'ssap://tv/getExternalInputList': return reply({ returnValue: true, devices: [{ id: 'AV_1', label: 'AV', appId: 'com.webos.app.externalinput.av1', connected: true }, { id: 'HDMI_1', label: 'HDMI 1', appId: 'com.webos.app.hdmi1', connected: true }, { id: 'HDMI_2', label: 'HDMI 2', appId: 'com.webos.app.hdmi2', connected: false }] });
     case 'ssap://tv/switchInput': setApp({ AV_1: 'com.webos.app.externalinput.av1', HDMI_1: 'com.webos.app.hdmi1', HDMI_2: 'com.webos.app.hdmi2' }[m.payload.inputId] || app); return reply({ returnValue: true });
     case 'ssap://com.webos.service.networkinput/getPointerInputSocket': return reply({ returnValue: true, socketPath: `ws://127.0.0.1:${PTR_PORT}` });

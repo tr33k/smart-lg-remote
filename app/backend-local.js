@@ -66,6 +66,10 @@ export const backend = {
   onState(cb) { stateCb = cb; cb(last); },
   onLatency() {},
 
+  /** Android only: while on, the phone's volume buttons change the TV's volume (see MainActivity). */
+  get canCaptureVolume() { return !!bridge?.setVolumeKeys; },
+  captureVolumeKeys(on) { bridge?.setVolumeKeys?.({ enabled: !!on })?.catch?.(() => {}); },
+
   getTv: () => cfg,
   connect({ host, name, mac, plainPort }) {
     host = String(host || '').trim();
