@@ -57,8 +57,14 @@ async function loadPicture() {
 
 // ---- TV info (Edit TV screen) ----
 // The device list names a TV by the model the TV reports (e.g. 32LM565BPTA), not by the display name the user typed.
+// Both the address (typed by the user) and the model (sent by the TV) are checked before they reach storage.
+const HOST = /^[\w.:-]{1,253}$/;
 const modelKey = (host) => `tvmodel:${host}`;
-const rememberModel = (host, model) => { try { localStorage.setItem(modelKey(host), String(model)); } catch { /* storage unavailable */ } };
+const rememberModel = (host, model) => {
+  const name = String(model).replace(/[^\w .-]/g, '').slice(0, 40);
+  if (!HOST.test(host) || !name) return;
+  try { localStorage.setItem(modelKey(host), name); } catch { /* storage unavailable */ }
+};
 const knownModel = (host) => { try { return localStorage.getItem(modelKey(host)); } catch { return null; } };
 
 export async function loadInfo() {
