@@ -56,22 +56,13 @@ async function loadPicture() {
 }
 
 // ---- TV info (Edit TV screen) ----
-// The device list names a TV by the model the TV reports (e.g. 32LM565BPTA), not by the display name the user typed.
-// Both the address (typed by the user) and the model (sent by the TV) are checked before they reach storage.
-const HOST = /^[\w.:-]{1,253}$/;
-const modelKey = (host) => `tvmodel:${host}`;
-const rememberModel = (host, model) => {
-  const name = String(model).replace(/[^\w .-]/g, '').slice(0, 40);
-  if (!HOST.test(host) || !name) return;
-  try { localStorage.setItem(modelKey(host), name); } catch { /* storage unavailable */ }
-};
-const knownModel = (host) => { try { return localStorage.getItem(modelKey(host)); } catch { return null; } };
+// The device list names a TV by its model (e.g. 32LM565BPTA), not by the typed display name; the app remembers it.
+const knownModel = (host) => backend.modelOf?.(host);
 
 export async function loadInfo() {
   let i; try { i = await backend.info(); } catch { return null; }
   if (i.name) { for (const n of $$('.js-name')) n.textContent = i.name; document.title = i.name; }
   const t = i.info || {};
-  if (t.model && i.host) rememberModel(i.host, t.model);
   const rows = [['Address', i.host], ['Model', t.model], ['webOS', t.webos], ['Firmware', t.firmware], ['Platform', t.sdk]].filter(([, v]) => v);
   const box = $('#tvinfo'); box.textContent = '';
   for (const [k, v] of rows) box.append(el('div', { className: 'srow' }, el('span', { className: 'k', textContent: k }), el('span', { className: 'val', textContent: String(v) })));

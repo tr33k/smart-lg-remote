@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 ### Security
-- The TV's address and model name are checked before they are saved on the phone.
+- The TV model name is saved only by the app, never from a server reply.
 
 ## [0.2.0] - 2026-12-25
 ### Changed

@@ -10,6 +10,13 @@ const KEY = 'tv:settings';
 const MISSES = 'tv:misses';
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
 const persist = (c) => localStorage.setItem(KEY, JSON.stringify(c));
+// Model names of TVs seen before, by address, for the device list.
+const MODELS = 'tv:models';
+const models = () => { try { return JSON.parse(localStorage.getItem(MODELS)) || {}; } catch { return {}; } };
+const rememberModel = (host, model) => {
+  if (!host || !model || models()[host] === model) return;
+  try { localStorage.setItem(MODELS, JSON.stringify({ ...models(), [host]: model })); } catch { /* storage unavailable */ }
+};
 
 let cfg = saved();
 let tv = null, actions = [], byName = new Map();
@@ -112,7 +119,10 @@ export const backend = {
     else if (m.t === 'scroll') tv.move('scroll', clamp(m.dx), clamp(m.dy));
   },
 
+  modelOf: (host) => models()[host],
+
   async info() {
+    rememberModel(cfg?.host, tv?.info?.model);
     return { name: cfg?.name || 'LG TV', status: tv?.status, state: tv?.state, info: tv?.info, host: cfg?.host, actions: actions.map((a) => ({ name: a.name, description: a.description })) };
   },
 
